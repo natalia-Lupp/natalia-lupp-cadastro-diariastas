@@ -1,0 +1,94 @@
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+    <div>
+        <label class="block font-medium mb-2">Nome completo</label>
+        <input type="text" name="nome"
+               value="{{ old('nome', $diarista->nome ?? '') }}"
+               class="w-full border rounded-lg p-3"
+               required>
+
+        @error('nome')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label class="block font-medium mb-2">E-mail</label>
+        <input type="email" name="email"
+               value="{{ old('email', $diarista->email ?? '') }}"
+               class="w-full border rounded-lg p-3"
+               required>
+
+        @error('email')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label class="block font-medium mb-2">Telefone</label>
+        <input type="text" name="telefone"
+               value="{{ old('telefone', $diarista->telefone ?? '') }}"
+               class="w-full border rounded-lg p-3"
+               required>
+
+        @error('telefone')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label class="block font-medium mb-2">Cidade</label>
+        <input type="text" name="cidade"
+               value="{{ old('cidade', $diarista->cidade ?? '') }}"
+               class="w-full border rounded-lg p-3"
+               required>
+
+        @error('cidade')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div>
+        <label class="block font-medium mb-2">Disponibilidade</label>
+
+        <select name="disponibilidade"
+                class="w-full border rounded-lg p-3"
+                required>
+
+            <option value="">Selecione</option>
+
+            <option value="Manhã"
+                {{ old('disponibilidade', $diarista->disponibilidade ?? '') == 'Manhã' ? 'selected' : '' }}>
+                Manhã
+            </option>
+
+            <option value="Tarde"
+                {{ old('disponibilidade', $diarista->disponibilidade ?? '') == 'Tarde' ? 'selected' : '' }}>
+                Tarde
+            </option>
+
+            <option value="Integral"
+                {{ old('disponibilidade', $diarista->disponibilidade ?? '') == 'Integral' ? 'selected' : '' }}>
+                Integral
+            </option>
+
+        </select>
+
+        @error('disponibilidade')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div class="md:col-span-2">
+        <label class="block font-medium mb-2">Descrição (opcional)</label>
+
+        <textarea name="descricao" rows="4"
+                  class="w-full border rounded-lg p-3">{{ old('descricao', $diarista->descricao ?? '') }}</textarea>
+
+        @error('descricao')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+</div>
