@@ -3,12 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\Diarista;
+use App\Models\Servico;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Diarista>
  */
-
 class DiaristaFactory extends Factory
 {
     protected $model = Diarista::class;
@@ -49,22 +49,7 @@ class DiaristaFactory extends Factory
             'PE' => ['Recife', 'Olinda', 'Caruaru'],
         ];
 
-        // Seleciona um estado aleatório
         $estado = fake()->randomElement($estados);
-
-        // Serviços disponíveis
-        $servicosDisponiveis = [
-            'Limpeza da casa',
-            'Passar roupas',
-            'Cozinhar',
-            'Lavanderia',
-        ];
-
-        // Seleciona de 1 a 4 serviços aleatoriamente
-        $servicosSelecionados = fake()->randomElements(
-            $servicosDisponiveis,
-            fake()->numberBetween(1, count($servicosDisponiveis))
-        );
 
         return [
             'nome' => fake()->randomElement($nomes) . ' ' .
@@ -90,9 +75,19 @@ class DiaristaFactory extends Factory
             'foto' => null,
 
             'valor_diaria' => fake()->randomFloat(2, 80, 500),
-
-            'servicos' => $servicosSelecionados,
         ];
     }
-}
 
+    public function configure(): static
+    {
+        return $this->afterCreating(function (Diarista $diarista): void {
+            $idsServicos = Servico::pluck('id')->all();
+
+            if (!empty($idsServicos)) {
+                $quantidade = fake()->numberBetween(1, count($idsServicos));
+                $sorteados = fake()->randomElements($idsServicos, $quantidade);
+                $diarista->servicos()->sync($sorteados);
+            }
+        });
+    }
+}

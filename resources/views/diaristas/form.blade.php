@@ -190,59 +190,29 @@
         Serviços oferecidos
     </label>
 
+    @php
+        $servicosSalvos = isset($diarista)
+            ? $diarista->servicos->pluck('id')->all()
+            : [];
+
+        $servicosSelecionados = collect(old('servicos', $servicosSalvos))
+            ->map(fn ($id) => (int) $id)
+            ->all();
+    @endphp
+
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-        @php
-            $servicosSelecionados = old(
-                'servicos',
-                $diarista->servicos ?? []
-            );
-        @endphp
-
-        <label class="flex items-center gap-2">
-            <input
-                type="checkbox"
-                name="servicos[]"
-                value="Limpeza da casa"
-                class="accent-pink-600"
-                {{ in_array('Limpeza da casa', $servicosSelecionados) ? 'checked' : '' }}
-            >
-            Limpar a casa
-        </label>
-
-        <label class="flex items-center gap-2">
-            <input
-                type="checkbox"
-                name="servicos[]"
-                value="Passar roupas"
-                class="accent-pink-600"
-                {{ in_array('Passar roupas', $servicosSelecionados) ? 'checked' : '' }}
-            >
-            Passar roupas
-        </label>
-
-        <label class="flex items-center gap-2">
-            <input
-                type="checkbox"
-                name="servicos[]"
-                value="Cozinhar"
-                class="accent-pink-600"
-                {{ in_array('Cozinhar', $servicosSelecionados) ? 'checked' : '' }}
-            >
-            Cozinhar
-        </label>
-
-        <label class="flex items-center gap-2">
-            <input
-                type="checkbox"
-                name="servicos[]"
-                value="Lavanderia"
-                class="accent-pink-600"
-                {{ in_array('Lavanderia', $servicosSelecionados) ? 'checked' : '' }}
-            >
-            Lavanderia
-        </label>
-
+        @foreach ($servicos as $servico)
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input
+                    type="checkbox"
+                    name="servicos[]"
+                    value="{{ $servico->id }}"
+                    class="accent-pink-600"
+                    @checked(in_array($servico->id, $servicosSelecionados, true))
+                >
+                {{ $servico->nome }}
+            </label>
+        @endforeach
     </div>
 
     @error('servicos')

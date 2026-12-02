@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Diarista;
+use App\Models\Servico;
 use App\Http\Requests\DiaristaRequest;
 use Illuminate\Support\Facades\Storage;
 
@@ -10,148 +11,165 @@ class DiaristaController extends Controller
 {
     // Exibe a lista de diaristas
     public function index()
-{
-    $diaristas = Diarista::orderBy('nome')->paginate(10);
+    {
+        $diaristas = Diarista::with('servicos')
+            ->orderBy('nome')
+            ->paginate(10);
 
-    return view('diaristas.index', compact('diaristas'));
-}
+        return view('diaristas.index', compact('diaristas'));
+    }
 
     // Exibe o formulário de cadastro
     public function create()
     {
-        return view('diaristas.create');
+        $servicos = Servico::orderBy('nome')->get();
+
+        return view('diaristas.create', compact('servicos'));
     }
 
     // Salva uma nova diarista
-  public function store(DiaristaRequest $request)
-{
-    $dados = $request->validated();
+    public function store(DiaristaRequest $request)
+    {
+        $dados = $request->validated();
 
-    if ($request->hasFile('foto')) {
-        $dados['foto'] = $request->file('foto')->store('diaristas', 'public');
+        // Remove 'servicos' do array da diarista para salvar apenas na tabela pivô
+        $servicosSelecionados = $dados['servicos'] ?? [];
+        unset($dados['servicos']);
+
+        if ($request->hasFile('foto')) {
+            $dados['foto'] = $request->file('foto')->store('diaristas', 'public');
+        }
+
+        $diarista = Diarista::create($dados);
+        $diarista->servicos()->sync($servicosSelecionados);
+
+        return redirect()
+            ->route('diaristas.index')
+            ->with('success', 'Diarista cadastrada com sucesso!');
     }
-
-    Diarista::create($dados);
-
-    return redirect()
-        ->route('diaristas.index')
-        ->with('success', 'Diarista cadastrada com sucesso!');
-}
 
     // Exibe o formulário de edição
     public function edit(Diarista $diarista)
     {
-        return view('diaristas.edit', compact('diarista'));
+        $servicos = Servico::orderBy('nome')->get();
+        $diarista->load('servicos');
+
+        return view('diaristas.edit', compact('diarista', 'servicos'));
     }
 
     // Atualiza os dados de uma diarista
-  public function update(DiaristaRequest $request, Diarista $diarista)
-{
-    $dados = $request->validated();
+    public function update(DiaristaRequest $request, Diarista $diarista)
+    {
+        $dados = $request->validated();
 
-    if ($request->hasFile('foto')) {
+        $servicosSelecionados = $dados['servicos'] ?? [];
+        unset($dados['servicos']);
 
-        // Exclui a foto anterior, se existir
-        if ($diarista->foto) {
-            Storage::disk('public')->delete($diarista->foto);
+        if ($request->hasFile('foto')) {
+            // Exclui a foto anterior, se existir
+            if ($diarista->foto) {
+                Storage::disk('public')->delete($diarista->foto);
+            }
+
+            // Armazena a nova foto
+            $dados['foto'] = $request->file('foto')->store('diaristas', 'public');
         }
 
-        // Armazena a nova foto
-        $dados['foto'] = $request->file('foto')->store('diaristas', 'public');
+        $diarista->update($dados);
+        $diarista->servicos()->sync($servicosSelecionados);
+
+        return redirect()
+            ->route('diaristas.index')
+            ->with('success', 'Diarista atualizada com sucesso!');
     }
 
-    $diarista->update($dados);
+    public function show(Diarista $diarista)
+    {
+        $diarista->load('servicos');
 
-    return redirect()
-        ->route('diaristas.index')
-        ->with('success', 'Diarista atualizada com sucesso!');
-}
-
-public function show(Diarista $diarista)
-{
-    return view('diaristas.show', compact('diarista'));
-}
+        return view('diaristas.show', compact('diarista'));
+    }
 
     // Exclui uma diarista
-public function destroy(Diarista $diarista)
-{
-    $this->excluirFoto($diarista);
+    public function destroy(Diarista $diarista)
+    {
+        $this->excluirFoto($diarista);
 
-    $diarista->delete();
+        // O cascadeOnDelete() na migration já limpa a tabela pivô diarista_servico
+        $diarista->delete();
 
-    return redirect()
-        ->route('diaristas.index')
-        ->with('success', 'Diarista excluída com sucesso!');
-}
-
-//Metodo feito mais por conta do cão que eu passei com upload da materia do diego
-private function excluirFoto(Diarista $diarista): void
-{
-    if (!$diarista->foto) {
-        return;
+        return redirect()
+            ->route('diaristas.index')
+            ->with('success', 'Diarista excluída com sucesso!');
     }
 
-    $caminho = $diarista->foto;
+    // Metodo feito mais por conta do cão que eu passei com upload da materia do diego
+    private function excluirFoto(Diarista $diarista): void
+    {
+        if (!$diarista->foto) {
+            return;
+        }
 
-    Storage::disk('public')->delete($caminho);
+        $caminho = $diarista->foto;
 
-    $pasta = dirname($caminho);
+        Storage::disk('public')->delete($caminho);
 
-    if ($pasta !== '.' && empty(Storage::disk('public')->files($pasta))) {
-        Storage::disk('public')->deleteDirectory($pasta);
-    }
-}
+        $pasta = dirname($caminho);
 
-
-// criada mais por traumas de projetos passados limpa dados fantasmas de imagens
-private function limparArmazenamentoDiaristas(): void
-{
-    $disco = Storage::disk('public');
-
-    $formatosPermitidos = [
-        'image/jpeg',
-        'image/png',
-        'image/webp',
-    ];
-
-    // Verifica todos os arquivos da pasta diaristas
-    $arquivos = $disco->allFiles('diaristas');
-
-    foreach ($arquivos as $arquivo) {
-        $caminhoCompleto = $disco->path($arquivo);
-
-$informacao = new \finfo(FILEINFO_MIME_TYPE);
-
-$tipo = $informacao->file($caminhoCompleto);
-
-        // Remove arquivos que não sejam imagens válidas
-        if (!in_array($tipo, $formatosPermitidos, true)) {
-            $disco->delete($arquivo);
+        if ($pasta !== '.' && empty(Storage::disk('public')->files($pasta))) {
+            Storage::disk('public')->deleteDirectory($pasta);
         }
     }
 
-    // Verifica as subpastas, começando pelas mais profundas
-    $pastas = $disco->allDirectories('diaristas');
+    // criada mais por traumas de projetos passados limpa dados fantasmas de imagens
+    private function limparArmazenamentoDiaristas(): void
+    {
+        $disco = Storage::disk('public');
 
-    usort($pastas, function ($a, $b) {
-        return substr_count($b, '/') <=> substr_count($a, '/');
-    });
+        $formatosPermitidos = [
+            'image/jpeg',
+            'image/png',
+            'image/webp',
+        ];
 
-    foreach ($pastas as $pasta) {
+        // Verifica todos os arquivos da pasta diaristas
+        $arquivos = $disco->allFiles('diaristas');
+
+        foreach ($arquivos as $arquivo) {
+            $caminhoCompleto = $disco->path($arquivo);
+
+            $informacao = new \finfo(FILEINFO_MIME_TYPE);
+
+            $tipo = $informacao->file($caminhoCompleto);
+
+            // Remove arquivos que não sejam imagens válidas
+            if (!in_array($tipo, $formatosPermitidos, true)) {
+                $disco->delete($arquivo);
+            }
+        }
+
+        // Verifica as subpastas, começando pelas mais profundas
+        $pastas = $disco->allDirectories('diaristas');
+
+        usort($pastas, function ($a, $b) {
+            return substr_count($b, '/') <=> substr_count($a, '/');
+        });
+
+        foreach ($pastas as $pasta) {
+            if (
+                empty($disco->files($pasta)) &&
+                empty($disco->directories($pasta))
+            ) {
+                $disco->deleteDirectory($pasta);
+            }
+        }
+
+        // Remove a pasta principal caso também esteja vazia
         if (
-            empty($disco->files($pasta)) &&
-            empty($disco->directories($pasta))
+            empty($disco->files('diaristas')) &&
+            empty($disco->directories('diaristas'))
         ) {
-            $disco->deleteDirectory($pasta);
+            $disco->deleteDirectory('diaristas');
         }
     }
-
-    // Remove a pasta principal caso também esteja vazia
-    if (
-        empty($disco->files('diaristas')) &&
-        empty($disco->directories('diaristas'))
-    ) {
-        $disco->deleteDirectory('diaristas');
-    }
-}
 }

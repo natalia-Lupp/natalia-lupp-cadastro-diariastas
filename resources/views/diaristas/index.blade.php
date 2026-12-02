@@ -1,152 +1,184 @@
-
 @extends('layouts.app')
 
 @section('title', 'Diaristas cadastradas')
 
 @section('content')
 
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+<div class="space-y-6" style="display: flex; flex-direction: column; gap: 24px;">
 
-    <div>
-        <h1 class="text-3xl font-bold text-gray-800 ">
-            Diaristas cadastradas
-        </h1>
-
-        <p class="text-gray-500 mt-2">
-            Gerencie os profissionais cadastrados na plataforma.
-        </p>
-    </div>
-
-    <a href="{{ route('diaristas.create') }}"
-       class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg font-semibold">
-        + Nova diarista
-    </a>
-
-</div>
-
-@if (session('success'))
-    <div class="bg-green-100 text-green-800 p-4 rounded-lg mb-6">
-        {{ session('success') }}
-    </div>
-@endif
-
-<div class="bg-white rounded-xl shadow-sm overflow-hidden">
-
-    @if ($diaristas->isEmpty())
-
-        <div class="p-10 text-center">
-            <h2 class="text-xl font-semibold mb-2">
-                Nenhuma diarista cadastrada
-            </h2>
-
-            <p class="text-gray-500 mb-5">
-                Comece cadastrando sua primeira profissional.
+    {{-- Cabeçalho --}}
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4" style="gap: 16px;">
+        <div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-800 tracking-tight">
+                Diaristas cadastradas
+            </h1>
+            <p class="text-sm text-gray-500 mt-1.5" style="margin-top: 6px;">
+                Gerencie os profissionais cadastrados na plataforma.
             </p>
-
-            <a href="{{ route('diaristas.create') }}"
-               class="text-pink-600 font-semibold hover:underline">
-                Cadastrar diarista
-            </a>
         </div>
 
-    @else
+        <a href="{{ route('diaristas.create') }}"
+           class="inline-flex items-center gap-2 bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-xl text-sm font-semibold shadow-sm transition shrink-0"
+           style="border-radius: 12px;">
+            <span>+ Nova diarista</span>
+        </a>
+    </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left">
+    {{-- Feedback de sucesso --}}
+    @if (session('success'))
+        <div class="bg-green-100 text-green-800 px-5 py-4 rounded-2xl text-sm font-medium shadow-2xs"
+             style="padding: 16px 20px; border-radius: 16px;">
+            {{ session('success') }}
+        </div>
+    @endif
 
-                <thead class="bg-pink-100 text-pink-800 text-center">
-                    <tr>
-                        <th class="p-4">Nome</th>
-                        <th class="p-4">Telefone</th>
-                        <th class="p-4">Estado</th>
-                        <th class="p-4">Cidade</th>
-                        <th class="p-4">Disponibilidade</th>
-                        <th class="p-4"></th>
-                    </tr>
-                </thead>
+    {{-- Card da listagem sem contorno --}}
+    <div class="bg-white rounded-3xl shadow-sm overflow-hidden"
+         style="border-radius: 24px; border: none;">
 
-                <tbody>
+        @if ($diaristas->isEmpty())
 
-                    @foreach ($diaristas as $diarista)
-                        <tr class="border-t hover:bg-pink-50">
+            <div class="p-10 text-center" style="padding: 48px 24px;">
+                <h2 class="text-xl font-bold text-gray-800 mb-2">
+                    Nenhuma diarista cadastrada
+                </h2>
 
-                            <td class="p-4 font-medium text-center">
-                                {{ $diarista->nome }}
-                            </td>
-
-                            <td class="p-4 text-center">
-                                {{ $diarista->telefone }}
-                            </td>
-
-                             <td class="p-4 text-center">
-                                {{ $diarista->estado }}
-                            </td>
-
-                            <td class="p-4 text-center">
-                                {{ $diarista->cidade }}
-                            </td>
-
-                            <td class="p-4 text-center">
-                                {{ $diarista->disponibilidade }}
-                            </td>
-
-                            <td class="p-4 text-center">
-                                <div class="flex gap-3">
-
-                                    <a href="{{ route('diaristas.show', $diarista) }}"
-   class="text-pink-600 hover:underline">
-    Visualizar Informações Da Diarista
-</a>
-
-                                    <a href="{{ route('diaristas.edit', $diarista) }}"
-                                       class="text-blue-600 hover:underline">
-                                        Editar
-                                    </a>
-
-                                    <form action="{{ route('diaristas.destroy', $diarista) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Deseja realmente excluir esta diarista?')">
-
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button type="submit"
-                                                class="text-red-600 hover:underline">
-                                            Excluir
-                                        </button>
-
-                                    </form>
-
-                                </div>
-                            </td>
-
-                        </tr>
-                    @endforeach
-
-                </tbody>
-            </table>
-               </div>
-
-        {{-- Paginação --}}
-        <div class="px-6 py-4 border-t border-gray-100">
-
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
-
-                <p class="text-sm text-gray-500">
-                    Exibindo {{ $diaristas->firstItem() ?? 0 }}
-                    até {{ $diaristas->lastItem() ?? 0 }}
-                    de {{ $diaristas->total() }} diaristas.
+                <p class="text-sm text-gray-500 mb-6" style="margin-bottom: 24px;">
+                    Comece cadastrando sua primeira profissional.
                 </p>
 
-                <div>
-                    {{ $diaristas->links() }}
-                </div>
-
+                <a href="{{ route('diaristas.create') }}"
+                   class="inline-flex items-center justify-center bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition"
+                   style="border-radius: 12px;">
+                    Cadastrar diarista
+                </a>
             </div>
 
-        </div>
+        @else
 
-    @endif
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse" style="border: none;">
+
+                    <thead class="bg-pink-100/80 text-pink-800 text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="py-4 px-5 text-left font-bold" style="padding: 16px 20px;">Nome</th>
+                            <th class="py-4 px-5 text-center font-bold" style="padding: 16px 20px;">Telefone</th>
+                            <th class="py-4 px-5 text-center font-bold" style="padding: 16px 20px;">Estado</th>
+                            <th class="py-4 px-5 text-center font-bold" style="padding: 16px 20px;">Cidade</th>
+                            <th class="py-4 px-5 text-center font-bold" style="padding: 16px 20px;">Disponibilidade</th>
+                            <th class="py-4 px-5 text-center font-bold" style="padding: 16px 20px;"> </th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="text-sm text-gray-700">
+
+                        @foreach ($diaristas as $diarista)
+                            @php
+                                $iniciais = collect(explode(' ', trim($diarista->nome)))
+                                    ->filter()
+                                    ->take(2)
+                                    ->map(fn ($parte) => mb_strtoupper(mb_substr($parte, 0, 1)))
+                                    ->implode('');
+                            @endphp
+
+                            <tr class="hover:bg-pink-50/60 transition" style="border: none;">
+
+                                {{-- Nome + mini avatar --}}
+                                <td class="py-4 px-5 font-semibold text-gray-800 whitespace-nowrap" style="padding: 16px 20px; border: none;">
+                                    <div class="flex items-center gap-3" style="gap: 12px;">
+                                        @if ($diarista->foto)
+                                            <img
+                                                src="{{ asset('storage/' . $diarista->foto) }}"
+                                                alt="Foto de {{ $diarista->nome }}"
+                                                class="w-9 h-9 rounded-full object-cover shrink-0"
+                                                style="width: 36px; height: 36px;"
+                                            >
+                                        @else
+                                            <span
+                                                class="w-9 h-9 rounded-full bg-pink-100 text-pink-700 font-bold text-xs flex items-center justify-center shrink-0"
+                                                style="width: 36px; height: 36px;"
+                                            >
+                                                {{ $iniciais ?: 'D' }}
+                                            </span>
+                                        @endif
+
+                                        <span>{{ $diarista->nome }}</span>
+                                    </div>
+                                </td>
+
+                                <td class="py-4 px-5 text-center whitespace-nowrap" style="padding: 16px 20px; border: none;">
+                                    {{ $diarista->telefone ?: '—' }}
+                                </td>
+
+                                <td class="py-4 px-5 text-center whitespace-nowrap" style="padding: 16px 20px; border: none;">
+                                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-pink-50 text-pink-700">
+                                        {{ $diarista->estado }}
+                                    </span>
+                                </td>
+
+                                <td class="py-4 px-5 text-center whitespace-nowrap" style="padding: 16px 20px; border: none;">
+                                    {{ $diarista->cidade }}
+                                </td>
+
+                                <td class="py-4 px-5 text-center whitespace-nowrap" style="padding: 16px 20px; border: none;">
+                                    <span class="px-3 py-1 rounded-full text-xs font-medium bg-pink-100/70 text-gray-700">
+                                        {{ $diarista->disponibilidade ?: 'A combinar' }}
+                                    </span>
+                                </td>
+
+                                {{-- Ações --}}
+                                <td class="py-4 px-5 text-center whitespace-nowrap" style="padding: 16px 20px; border: none;">
+                                    <div class="inline-flex items-center justify-center gap-2" style="gap: 8px;">
+                                        <a href="{{ route('diaristas.show', $diarista) }}"
+                                           class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-pink-50 hover:bg-pink-100 text-pink-700 transition">
+                                            Ver perfil
+                                        </a>
+
+                                        <a href="{{ route('diaristas.edit', $diarista) }}"
+                                           class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 transition">
+                                            Editar
+                                        </a>
+
+                                        <form action="{{ route('diaristas.destroy', $diarista) }}"
+                                              method="POST"
+                                              class="inline"
+                                              onsubmit="return confirm('Deseja realmente excluir esta diarista?')">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-700 transition cursor-pointer">
+                                                Excluir
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        @endforeach
+
+                    </tbody>
+                </table>
+            </div>
+
+            {{-- Paginação --}}
+            <div class="px-6 py-4 bg-pink-50/30" style="padding: 16px 24px; border: none;">
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3" style="gap: 12px;">
+                    <p class="text-sm text-gray-500">
+                        Exibindo {{ $diaristas->firstItem() ?? 0 }}
+                        até {{ $diaristas->lastItem() ?? 0 }}
+                        de {{ $diaristas->total() }} diaristas.
+                    </p>
+
+                    <div>
+                        {{ $diaristas->links() }}
+                    </div>
+                </div>
+            </div>
+
+        @endif
+
+    </div>
 
 </div>
 

@@ -1,0 +1,8 @@
+[90m= [39m[34;4mIlluminate\Support\Collection[39;24m {#8586
+    [34mall[39m: [
+      [34m3[39m => [32m"[39m[32mCozinhar[39m[32m"[39m,
+      [34m4[39m => [32m"[39m[32mLavanderia[39m[32m"[39m,
+      [34m1[39m => [32m"[39m[32mLimpeza da casa[39m[32m"[39m,
+      [34m2[39m => [32m"[39m[32mPassar roupas[39m[32m"[39m,
+    ],
+  }

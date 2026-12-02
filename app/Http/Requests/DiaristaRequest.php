@@ -55,18 +55,13 @@ class DiaristaRequest extends FormRequest
                 'max:500',
             ],
 
-            // Serviços prestados
-            'servicos' => 'nullable|array',
+            // Serviços prestados (IDs da tabela servicos)
+'servicos' => 'nullable|array',
 
-            'servicos.*' => [
-                'string',
-                Rule::in([
-                    'Limpeza da casa',
-                    'Passar roupas',
-                    'Cozinhar',
-                    'Lavanderia',
-                ]),
-            ],
+'servicos.*' => [
+    'integer',
+    'exists:servicos,id',
+],
         ];
     }
 
@@ -102,7 +97,8 @@ class DiaristaRequest extends FormRequest
             'valor_diaria.max' => 'O valor da diária não pode ultrapassar R$ 500,00.',
 
             'servicos.array' => 'Os serviços selecionados são inválidos.',
-            'servicos.*.in' => 'Um dos serviços selecionados não é permitido.',
+'servicos.*.integer' => 'Um dos serviços selecionados é inválido.',
+'servicos.*.exists' => 'Um dos serviços selecionados não existe no sistema.',
         ];
     }
 

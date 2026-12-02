@@ -95,10 +95,10 @@
             </div>
 
             <div class="bg-pink-50/70 text-gray-800 rounded-3xl px-6 py-6 flex flex-col items-center justify-center text-center" style="padding: 24px; border-radius: 24px;">
-                <span class="text-sm font-medium text-gray-500">
+                <span class="text-base uppercase font-medium text-gray-500">
                     Disponibilidade
                 </span>
-                <p class="text-base font-bold text-gray-800 mt-2" style="margin-top: 8px;">
+                <p class="text-base font-bold  text-gray-800 mt-2" style="margin-top: 8px;">
                     {{ $diarista->disponibilidade ?: 'A combinar' }}
                 </p>
             </div>
@@ -125,17 +125,17 @@
             </div>
         </div>
 
-        {{-- Serviços oferecidos bem centralizados --}}
+        {{-- Serviços oferecidos bem centralizados pq esse negocio queria ficar de ladinho --}}
         <div class="pt-4 flex flex-col items-center text-center space-y-3" style="padding-top: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
             <span class="block text-xs font-semibold uppercase tracking-wider text-gray-400">
                 Serviços oferecidos
             </span>
 
-            @if ($diarista->servicos && count($diarista->servicos) > 0)
+            @if ($diarista->servicos->isNotEmpty())
                 <div class="flex flex-wrap items-center justify-center gap-2.5" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
                     @foreach ($diarista->servicos as $servico)
                         <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-pink-100 text-pink-700">
-                            {{ $servico }}
+                            {{ $servico->nome }}
                         </span>
                     @endforeach
                 </div>
