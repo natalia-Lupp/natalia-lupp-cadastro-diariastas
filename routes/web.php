@@ -2,25 +2,19 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DiaristaController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Cache;
 
-Route::get('/', function () {
-    return redirect()->route('diaristas.index');
-});
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::resource('diaristas', DiaristaController::class);
 
 Route::post('/fake-logout', function () {
-    // Limpa os dados da sessão atual
     session()->invalidate();
-
-    // Renova o token CSRF
     session()->regenerateToken();
-
-    // Limpa o cache da aplicação
     Cache::flush();
 
     return redirect()
-        ->route('diaristas.index')
+        ->route('dashboard')
         ->with('success', 'Sessão e cache limpos com sucesso!');
 })->name('fake.logout');
