@@ -1,0 +1,71 @@
+@extends('layouts.app')
+
+@section('title', 'Detalhes da diarista')
+
+@section('content')
+
+<div class="mb-8">
+    <a href="{{ route('diaristas.index') }}"
+       class="text-pink-600 hover:underline">
+        ← Voltar para listagem
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm p-8">
+
+    <div class="flex justify-between items-start mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-800">
+                {{ $diarista->nome }}
+            </h1>
+
+            <p class="text-gray-500 mt-2">
+                Informações da profissional cadastrada
+            </p>
+        </div>
+
+        <a href="{{ route('diaristas.edit', $diarista) }}"
+           class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg font-semibold">
+            Editar informações
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div>
+            <p class="text-sm text-gray-500">Nome completo</p>
+            <p class="font-semibold">{{ $diarista->nome }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-gray-500">E-mail</p>
+            <p class="font-semibold">{{ $diarista->email }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-gray-500">Telefone</p>
+            <p class="font-semibold">{{ $diarista->telefone }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-gray-500">Cidade</p>
+            <p class="font-semibold">{{ $diarista->cidade }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-gray-500">Disponibilidade</p>
+            <p class="font-semibold">{{ $diarista->disponibilidade }}</p>
+        </div>
+
+        <div class="md:col-span-2">
+            <p class="text-sm text-gray-500">Descrição</p>
+            <p class="font-semibold">
+                {{ $diarista->descricao ?: 'Nenhuma descrição informada.' }}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+@endsection

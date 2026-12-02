@@ -60,4 +60,9 @@ class DiaristaController extends Controller
             ->route('diaristas.index')
             ->with('success', 'Diarista excluída com sucesso!');
     }
+
+    public function show(Diarista $diarista)
+{
+    return view('diaristas.show', compact('diarista'));
+}
 }

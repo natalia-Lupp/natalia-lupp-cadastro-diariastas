@@ -29,7 +29,10 @@ class DiaristaRequest extends FormRequest
             'email',
             Rule::unique('diaristas', 'email')->ignore($diarista),
         ],
-        'telefone' => 'required|string|max:20',
+        'telefone' => [
+    'required',
+    'regex:/^\([1-9]{2}\) (?:[2-5][0-9]{3}|9[0-9]{4})-[0-9]{4}$/',
+],
         'cidade' => 'required|string|max:100',
         'disponibilidade' => 'required|string|max:100',
         'descricao' => 'nullable|string',
@@ -44,8 +47,10 @@ public function messages(): array
         'email.email' => 'Informe um e-mail válido.',
         'email.unique' => 'Este e-mail já está cadastrado.',
         'telefone.required' => 'O telefone é obrigatório.',
+        'telefone.regex' => 'Informe um telefone fixo ou celular válido. Exemplo: (42) 99999-9999.',
         'cidade.required' => 'A cidade é obrigatória.',
         'disponibilidade.required' => 'A disponibilidade é obrigatória.',
+        
     ];
 }
 }

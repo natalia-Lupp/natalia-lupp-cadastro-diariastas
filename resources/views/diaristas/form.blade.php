@@ -25,17 +25,25 @@
         @enderror
     </div>
 
-    <div>
-        <label class="block font-medium mb-2">Telefone</label>
-        <input type="text" name="telefone"
-               value="{{ old('telefone', $diarista->telefone ?? '') }}"
-               class="w-full border rounded-lg p-3"
-               required>
+   <div>
+    <label class="block font-medium mb-2">Telefone</label>
 
-        @error('telefone')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
+    <input
+        type="text"
+        name="telefone"
+        id="telefone"
+        value="{{ old('telefone', $diarista->telefone ?? '') }}"
+        maxlength="15"
+        placeholder="(42) 99999-9999"
+        class="w-full border rounded-lg p-3"
+        oninput="mascaraTelefone(this)"
+        required
+    >
+
+    @error('telefone')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
 
     <div>
         <label class="block font-medium mb-2">Cidade</label>
@@ -92,3 +100,33 @@
     </div>
 
 </div>
+
+<script>
+    function mascaraTelefone(campo) {
+        let numeros = campo.value.replace(/\D/g, '');
+
+        numeros = numeros.slice(0, 11);
+
+        if (numeros.length <= 2) {
+            campo.value = numeros.length > 0 ? '(' + numeros : '';
+            return;
+        }
+
+        let ddd = numeros.slice(0, 2);
+        let telefone = numeros.slice(2);
+
+        if (numeros.length <= 10) {
+            if (telefone.length <= 4) {
+                campo.value = `(${ddd}) ${telefone}`;
+            } else {
+                campo.value = `(${ddd}) ${telefone.slice(0, 4)}-${telefone.slice(4)}`;
+            }
+        } else {
+            if (telefone.length <= 5) {
+                campo.value = `(${ddd}) ${telefone}`;
+            } else {
+                campo.value = `(${ddd}) ${telefone.slice(0, 5)}-${telefone.slice(5)}`;
+            }
+        }
+    }
+</script>

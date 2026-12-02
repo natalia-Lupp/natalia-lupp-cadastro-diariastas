@@ -88,6 +88,11 @@
                             <td class="p-4">
                                 <div class="flex gap-3">
 
+                                    <a href="{{ route('diaristas.show', $diarista) }}"
+   class="text-pink-600 hover:underline">
+    Visualizar Informações Da Diarista
+</a>
+
                                     <a href="{{ route('diaristas.edit', $diarista) }}"
                                        class="text-blue-600 hover:underline">
                                         Editar
