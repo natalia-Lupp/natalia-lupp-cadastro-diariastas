@@ -14,6 +14,8 @@ Este projeto acabou por ter seu escopo reduzido, devido a problemas anteriores c
 
 Assim como ouve o uso de ia pra auxiliar na correções de erros em metodos.
 
+P.S: Backend não é meu forte, devido a isso chegou em um ponto que tinha mais problmas no projeto do que projeto. Com isso peguei a partes que estavam realmente funcionais e sem problemas do projeto anterior e remontei parte dele nesse projeto. Por isso ele não atende mais os dados populados para cliente. Ficando em um CRUD de cadastramento de diaristas.
+
 ---------------------------------------------------------------------------------------------------------------------------------
 
 
