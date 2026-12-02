@@ -79,16 +79,43 @@
 </div>
 
     <div>
-        <label class="block font-medium mb-2">Cidade</label>
-        <input type="text" name="cidade"
-               value="{{ old('cidade', $diarista->cidade ?? '') }}"
-               class="w-full border rounded-lg p-3"
-               required>
+    <label for="estado" class="block font-medium mb-2">
+        Estado
+    </label>
 
-        @error('cidade')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
+    <select
+        name="estado"
+        id="estado"
+        class="w-full border rounded-lg p-3"
+        required
+    >
+        <option value="">Carregando estados...</option>
+    </select>
+
+    @error('estado')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
+
+<div>
+    <label for="cidade" class="block font-medium mb-2">
+        Cidade
+    </label>
+
+    <select
+        name="cidade"
+        id="cidade"
+        class="w-full border rounded-lg p-3"
+        required
+        disabled
+    >
+        <option value="">Selecione primeiro um estado</option>
+    </select>
+
+    @error('cidade')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
 
     <div>
         <label class="block font-medium mb-2">Disponibilidade</label>
@@ -166,4 +193,92 @@ function mascaraNome(campo) {
             }
         }
     }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const estadoSelect = document.getElementById('estado');
+        const cidadeSelect = document.getElementById('cidade');
+
+        const estadoAtual = @json(old('estado', $diarista->estado ?? ''));
+        const cidadeAtual = @json(old('cidade', $diarista->cidade ?? ''));
+
+        // Carrega os estados brasileiros
+        async function carregarEstados() {
+            try {
+                const resposta = await fetch(
+                    'https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome'
+                );
+
+                const estados = await resposta.json();
+
+                estadoSelect.innerHTML = '<option value="">Selecione um estado</option>';
+
+                estados.forEach(function (estado) {
+                    const opcao = document.createElement('option');
+
+                    opcao.value = estado.sigla;
+                    opcao.textContent = estado.nome;
+
+                    estadoSelect.appendChild(opcao);
+                });
+
+                if (estadoAtual) {
+                    estadoSelect.value = estadoAtual;
+                    await carregarCidades(estadoAtual);
+                }
+
+            } catch (erro) {
+                estadoSelect.innerHTML = '<option value="">Erro ao carregar estados</option>';
+                console.error('Erro ao carregar estados:', erro);
+            }
+        }
+
+        // Carrega os municípios do estado selecionado
+        async function carregarCidades(uf) {
+            cidadeSelect.disabled = true;
+            cidadeSelect.innerHTML = '<option value="">Carregando cidades...</option>';
+
+            try {
+                const resposta = await fetch(
+                    `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`
+                );
+
+                const cidades = await resposta.json();
+
+                cidadeSelect.innerHTML = '<option value="">Selecione uma cidade</option>';
+
+                cidades.forEach(function (cidade) {
+                    const opcao = document.createElement('option');
+
+                    opcao.value = cidade.nome;
+                    opcao.textContent = cidade.nome;
+
+                    cidadeSelect.appendChild(opcao);
+                });
+
+                if (cidadeAtual) {
+                    cidadeSelect.value = cidadeAtual;
+                }
+
+                cidadeSelect.disabled = false;
+
+            } catch (erro) {
+                cidadeSelect.innerHTML = '<option value="">Erro ao carregar cidades</option>';
+                console.error('Erro ao carregar cidades:', erro);
+            }
+        }
+
+        // Quando o usuário seleciona outro estado
+        estadoSelect.addEventListener('change', function () {
+            const uf = this.value;
+
+            cidadeSelect.innerHTML = '<option value="">Selecione uma cidade</option>';
+            cidadeSelect.disabled = !uf;
+
+            if (uf) {
+                carregarCidades(uf);
+            }
+        });
+
+        carregarEstados();
+    });
 </script>

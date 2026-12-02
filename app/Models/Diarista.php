@@ -11,6 +11,7 @@ class Diarista extends Model
         'email',
         'telefone',
         'cidade',
+          'estado',
         'disponibilidade',
         'descricao',
         'foto'
