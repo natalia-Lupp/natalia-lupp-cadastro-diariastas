@@ -21,6 +21,8 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        //dd($credentials);
+
        if (Auth::attempt($credentials, $request->boolean('remember'))) {
     $request->session()->regenerate();
 
