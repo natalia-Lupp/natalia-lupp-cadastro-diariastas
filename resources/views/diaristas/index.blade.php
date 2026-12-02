@@ -125,6 +125,25 @@
 
                 </tbody>
             </table>
+               </div>
+
+        {{-- Paginação --}}
+        <div class="px-6 py-4 border-t border-gray-100">
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-3">
+
+                <p class="text-sm text-gray-500">
+                    Exibindo {{ $diaristas->firstItem() ?? 0 }}
+                    até {{ $diaristas->lastItem() ?? 0 }}
+                    de {{ $diaristas->total() }} diaristas.
+                </p>
+
+                <div>
+                    {{ $diaristas->links() }}
+                </div>
+
+            </div>
+
         </div>
 
     @endif

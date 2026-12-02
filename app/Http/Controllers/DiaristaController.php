@@ -10,11 +10,11 @@ class DiaristaController extends Controller
 {
     // Exibe a lista de diaristas
     public function index()
-    {
-        $diaristas = Diarista::orderBy('nome')->get();
+{
+    $diaristas = Diarista::orderBy('nome')->paginate(10);
 
-        return view('diaristas.index', compact('diaristas'));
-    }
+    return view('diaristas.index', compact('diaristas'));
+}
 
     // Exibe o formulário de cadastro
     public function create()

@@ -18,6 +18,15 @@ class Diarista extends Model
           'estado',
         'disponibilidade',
         'descricao',
-        'foto'
+        'foto',
+         'valor_diaria',
+        'servicos'
     ];
+    protected function casts(): array
+    {
+        return [
+            'servicos' => 'array',
+            'valor_diaria' => 'decimal:2',
+        ];
+    }
 }

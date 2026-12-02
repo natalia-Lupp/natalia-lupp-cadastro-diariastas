@@ -159,6 +159,102 @@
         @enderror
     </div>
 
+    {{-- Valor da diária --}}
+<div>
+    <label for="valor_diaria" class="block font-medium mb-2">
+        Valor da diária (R$)
+    </label>
+
+    <input
+        type="number"
+        name="valor_diaria"
+        id="valor_diaria"
+        value="{{ old('valor_diaria', $diarista->valor_diaria ?? '') }}"
+        min="0"
+        max="500"
+        step="0.01"
+        placeholder="Ex.: 150.00"
+        class="w-full border rounded-lg p-3"
+        required
+    >
+
+    @error('valor_diaria')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
+
+{{-- Serviços oferecidos --}}
+<div class="md:col-span-2">
+
+    <label class="block font-medium mb-3">
+        Serviços oferecidos
+    </label>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+        @php
+            $servicosSelecionados = old(
+                'servicos',
+                $diarista->servicos ?? []
+            );
+        @endphp
+
+        <label class="flex items-center gap-2">
+            <input
+                type="checkbox"
+                name="servicos[]"
+                value="Limpeza da casa"
+                class="accent-pink-600"
+                {{ in_array('Limpeza da casa', $servicosSelecionados) ? 'checked' : '' }}
+            >
+            Limpar a casa
+        </label>
+
+        <label class="flex items-center gap-2">
+            <input
+                type="checkbox"
+                name="servicos[]"
+                value="Passar roupas"
+                class="accent-pink-600"
+                {{ in_array('Passar roupas', $servicosSelecionados) ? 'checked' : '' }}
+            >
+            Passar roupas
+        </label>
+
+        <label class="flex items-center gap-2">
+            <input
+                type="checkbox"
+                name="servicos[]"
+                value="Cozinhar"
+                class="accent-pink-600"
+                {{ in_array('Cozinhar', $servicosSelecionados) ? 'checked' : '' }}
+            >
+            Cozinhar
+        </label>
+
+        <label class="flex items-center gap-2">
+            <input
+                type="checkbox"
+                name="servicos[]"
+                value="Lavanderia"
+                class="accent-pink-600"
+                {{ in_array('Lavanderia', $servicosSelecionados) ? 'checked' : '' }}
+            >
+            Lavanderia
+        </label>
+
+    </div>
+
+    @error('servicos')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+
+    @error('servicos.*')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+
+</div>
+
     {{-- Descrição --}}
     <div class="md:col-span-2">
         <label class="block font-medium mb-2">Descrição (opcional)</label>
