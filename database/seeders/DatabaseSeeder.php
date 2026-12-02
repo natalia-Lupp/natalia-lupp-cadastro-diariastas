@@ -14,9 +14,22 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::firstOrCreate(
+        User::updateOrCreate(
             ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => bcrypt('password')]
+            [
+                'name' => 'Test User',
+                'password' => 'password',
+            ]
+        );
+
+        // Novo usuário restrito apenas ao dashboard
+        User::updateOrCreate(
+            ['email' => 'naoPassa@exemplo.com.br'],
+            [
+                'name' => 'Apenas Dashboard',
+                'role' => 'dashboard_only',
+                'password' => 'a12345678',
+            ]
         );
 
         $servicos = [

@@ -32,6 +32,47 @@
         </div>
     @endif
 
+    {{-- Filtro por serviço --}}
+    <form method="GET"
+          action="{{ route('diaristas.index') }}"
+          class="bg-white rounded-3xl shadow-sm p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+          style="padding: 20px 24px; border-radius: 24px; gap: 16px;">
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1" style="gap: 12px;">
+            <label for="servico_id" class="text-sm font-semibold text-gray-700 shrink-0">
+                Filtrar por serviço:
+            </label>
+
+            <select id="servico_id"
+                    name="servico_id"
+                    class="w-full sm:w-72 rounded-xl border border-pink-100 bg-pink-50/40 px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-pink-400"
+                    style="padding: 10px 16px; border-radius: 12px;">
+                <option value="">Todos os serviços</option>
+                @foreach ($servicos as $servico)
+                    <option value="{{ $servico->id }}" @selected($servicoSelecionado == $servico->id)>
+                        {{ $servico->nome }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0" style="gap: 12px;">
+            <button type="submit"
+                    class="inline-flex items-center justify-center bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer"
+                    style="padding: 10px 20px; border-radius: 12px;">
+                Filtrar
+            </button>
+
+            @if ($servicoSelecionado)
+                <a href="{{ route('diaristas.index') }}"
+                   class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-medium bg-pink-50 hover:bg-pink-100 text-pink-700 transition"
+                   style="padding: 10px 16px; border-radius: 12px;">
+                    Limpar
+                </a>
+            @endif
+        </div>
+    </form>
+
     {{-- Card da listagem sem contorno --}}
     <div class="bg-white rounded-3xl shadow-sm overflow-hidden"
          style="border-radius: 24px; border: none;">
@@ -39,19 +80,35 @@
         @if ($diaristas->isEmpty())
 
             <div class="p-10 text-center" style="padding: 48px 24px;">
-                <h2 class="text-xl font-bold text-gray-800 mb-2">
-                    Nenhuma diarista cadastrada
-                </h2>
+                @if ($servicoSelecionado)
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">
+                        Nenhuma diarista encontrada para esse serviço
+                    </h2>
 
-                <p class="text-sm text-gray-500 mb-6" style="margin-bottom: 24px;">
-                    Comece cadastrando sua primeira profissional.
-                </p>
+                    <p class="text-sm text-gray-500 mb-6" style="margin-bottom: 24px;">
+                        Tente selecionar outro serviço ou limpar o filtro para ver todas.
+                    </p>
 
-                <a href="{{ route('diaristas.create') }}"
-                   class="inline-flex items-center justify-center bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition"
-                   style="border-radius: 12px;">
-                    Cadastrar diarista
-                </a>
+                    <a href="{{ route('diaristas.index') }}"
+                       class="inline-flex items-center justify-center bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition"
+                       style="border-radius: 12px;">
+                        Limpar filtro
+                    </a>
+                @else
+                    <h2 class="text-xl font-bold text-gray-800 mb-2">
+                        Nenhuma diarista cadastrada
+                    </h2>
+
+                    <p class="text-sm text-gray-500 mb-6" style="margin-bottom: 24px;">
+                        Comece cadastrando sua primeira profissional.
+                    </p>
+
+                    <a href="{{ route('diaristas.create') }}"
+                       class="inline-flex items-center justify-center bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition"
+                       style="border-radius: 12px;">
+                        Cadastrar diarista
+                    </a>
+                @endif
             </div>
 
         @else

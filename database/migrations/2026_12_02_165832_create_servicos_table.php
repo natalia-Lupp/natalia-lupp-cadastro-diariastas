@@ -8,11 +8,13 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('servicos', function (Blueprint $table) {
-            $table->id();
-            $table->string('nome')->unique();
-            $table->timestamps();
-        });
+        if (! Schema::hasTable('servicos')) {
+            Schema::create('servicos', function (Blueprint $table) {
+                $table->id();
+                $table->string('nome')->unique();
+                $table->timestamps();
+            });
+        }
     }
 
     public function down(): void

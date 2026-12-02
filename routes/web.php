@@ -1,20 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DiaristaController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
-use Illuminate\Support\Facades\Cache;
+use App\Http\Controllers\DiaristaController;
+use Illuminate\Support\Facades\Route;
 
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+// Página inicial agora é a tela de login para convidados
+Route::middleware('guest')->group(function () {
+    Route::get('/', [AuthController::class, 'showLoginForm'])->name('home');
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+});
 
-Route::resource('diaristas', DiaristaController::class);
+// Dashboard agora exige estar logado
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
 
-Route::post('/fake-logout', function () {
-    session()->invalidate();
-    session()->regenerateToken();
-    Cache::flush();
+Route::post('/logout', [AuthController::class, 'logout']) 
+    ->middleware('auth')
+    ->name('logout');
 
-    return redirect()
-        ->route('dashboard')
-        ->with('success', 'Sessão e cache limpos com sucesso!');
-})->name('fake.logout');
+Route::resource('diaristas', DiaristaController::class)
+    ->middleware(['auth', \App\Http\Middleware\EnsureCanManageDiaristas::class]);

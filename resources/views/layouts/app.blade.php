@@ -34,17 +34,26 @@
                 </div>
             </div>
 
-            <form action="{{ route('fake.logout') }}" method="POST" class="ml-auto">
-                @csrf
+           <div class="ml-auto flex items-center gap-3">
+                @auth
+                    <span class="text-sm text-gray-600">
+                        {{ auth()->user()->name }}
+                    </span>
 
-                <button
-                    type="submit"
-                    class="bg-pink-100 hover:bg-pink-200 text-pink-700
-                           px-4 py-2 rounded-lg text-sm font-medium transition"
-                >
-                    Fake Logout
-                </button>
-            </form>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+
+                        <button
+                            type="submit"
+                            class="bg-pink-100 hover:bg-pink-200 text-pink-700
+                                   px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer"
+                        >
+                            Sair
+                        </button>
+                    </form>
+        
+                @endauth
+            </div>
 
         </div>
     </header>

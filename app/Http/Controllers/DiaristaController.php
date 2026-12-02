@@ -5,20 +5,29 @@ namespace App\Http\Controllers;
 use App\Models\Diarista;
 use App\Models\Servico;
 use App\Http\Requests\DiaristaRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class DiaristaController extends Controller
 {
     // Exibe a lista de diaristas
-    public function index()
-    {
-        $diaristas = Diarista::with('servicos')
-            ->orderBy('nome')
-            ->paginate(10);
+public function index(Request $request)
+{
+    $servicos = Servico::orderBy('nome')->get();
+    $servicoSelecionado = $request->integer('servico_id');
 
-        return view('diaristas.index', compact('diaristas'));
-    }
+    $diaristas = Diarista::with('servicos')
+        ->when($servicoSelecionado, function ($query, $servicoId) {
+            $query->whereHas('servicos', function ($q) use ($servicoId) {
+                $q->where('servicos.id', $servicoId);
+            });
+        })
+        ->orderBy('nome')
+        ->paginate(10)
+        ->withQueryString();
 
+    return view('diaristas.index', compact('diaristas', 'servicos', 'servicoSelecionado'));
+}
     // Exibe o formulário de cadastro
     public function create()
     {

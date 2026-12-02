@@ -8,17 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('diaristas', function (Blueprint $table) {
-            if (Schema::hasColumn('diaristas', 'servicos')) {
+        if (Schema::hasColumn('diaristas', 'servicos')) {
+            Schema::table('diaristas', function (Blueprint $table) {
                 $table->dropColumn('servicos');
-            }
-        });
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('diaristas', function (Blueprint $table) {
-            $table->json('servicos')->nullable();
-        });
+        if (! Schema::hasColumn('diaristas', 'servicos')) {
+            Schema::table('diaristas', function (Blueprint $table) {
+                $table->string('servicos')->nullable();
+            });
+        }
     }
 };
