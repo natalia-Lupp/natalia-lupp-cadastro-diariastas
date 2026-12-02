@@ -108,13 +108,15 @@ Compile os arquivos do frontend:
 
 ### Usuarios Testes
 1. Usuario com permição total:
-Email: teste@exemplo.com
+Email: test@exemple.com
 Password: 12345678
 
 2. Usuario com permição restrita:
 Email: naoPassa@exemplo.com.br
 Password: a12345678
 
+
+---------------------------------------------------------------------------------------------------------------------------------
 
 Módulos da disciplina utilizados
 
