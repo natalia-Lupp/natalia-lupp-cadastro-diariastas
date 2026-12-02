@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -15,7 +14,7 @@
         <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
 
             <div class="flex items-center gap-3">
-                <a href="{{ route('diaristas.index') }}">
+                <a href="{{ route('dashboard') }}">
                     <img
                         src="{{ asset('images/logo.png') }}"
                         alt="Logo Conecta Diarista"
@@ -24,7 +23,7 @@
                 </a>
 
                 <div>
-                    <a href="{{ route('diaristas.index') }}"
+                    <a href="{{ route('dashboard') }}"
                        class="text-2xl font-bold text-pink-600">
                         Conecta Diaristas
                     </a>
@@ -34,17 +33,18 @@
                     </p>
                 </div>
             </div>
-          <form action="{{ route('fake.logout') }}" method="POST" class="ml-auto">
-    @csrf
 
-    <button
-        type="submit"
-        class="bg-pink-100 hover:bg-pink-200 text-pink-700
-               px-4 py-2 rounded-lg text-sm font-medium transition"
-    >
-        Fake Logout
-    </button>
-</form>
+            <form action="{{ route('fake.logout') }}" method="POST" class="ml-auto">
+                @csrf
+
+                <button
+                    type="submit"
+                    class="bg-pink-100 hover:bg-pink-200 text-pink-700
+                           px-4 py-2 rounded-lg text-sm font-medium transition"
+                >
+                    Fake Logout
+                </button>
+            </form>
 
         </div>
     </header>
