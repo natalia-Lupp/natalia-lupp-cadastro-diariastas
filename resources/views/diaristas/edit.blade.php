@@ -15,7 +15,7 @@
         Atualize as informações da profissional.
     </p>
 
-    <form action="{{ route('diaristas.update', $diarista) }}" method="POST">
+    <form action="{{ route('diaristas.update', $diarista) }}" method="POST" enctype="multipart/form-data">
 
         @csrf
         @method('PUT')

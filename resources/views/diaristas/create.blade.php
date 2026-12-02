@@ -15,7 +15,7 @@
         Preencha os dados da profissional.
     </p>
 
-    <form action="{{ route('diaristas.store') }}" method="POST">
+    <form action="{{ route('diaristas.store') }}" method="POST" enctype="multipart/form-data">
 
         @csrf
 

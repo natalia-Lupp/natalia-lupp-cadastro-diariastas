@@ -23,7 +23,12 @@ class DiaristaRequest extends FormRequest
     $diarista = $this->route('diarista');
 
     return [
-        'nome' => 'required|string|max:255',
+        'nome' => [
+    'required',
+    'string',
+    'max:255',
+    'regex:/^[\p{L}]+(?:\s+[\p{L}]+)*$/u',
+],
         'email' => [
             'required',
             'email',
@@ -43,6 +48,7 @@ public function messages(): array
 {
     return [
         'nome.required' => 'O nome é obrigatório.',
+        'nome.regex' => 'O nome deve conter somente letras e espaços.',
         'email.required' => 'O e-mail é obrigatório.',
         'email.email' => 'Informe um e-mail válido.',
         'email.unique' => 'Este e-mail já está cadastrado.',
@@ -52,5 +58,16 @@ public function messages(): array
         'disponibilidade.required' => 'A disponibilidade é obrigatória.',
         
     ];
+}
+
+protected function prepareForValidation(): void
+{
+    $this->merge([
+        'nome' => mb_convert_case(
+            trim($this->input('nome', '')),
+            MB_CASE_TITLE,
+            'UTF-8'
+        ),
+    ]);
 }
 }

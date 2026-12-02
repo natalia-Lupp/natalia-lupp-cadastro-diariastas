@@ -1,17 +1,50 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-    <div>
-        <label class="block font-medium mb-2">Nome completo</label>
-        <input type="text" name="nome"
-               value="{{ old('nome', $diarista->nome ?? '') }}"
-               class="w-full border rounded-lg p-3"
-               required>
+    <div class="md:col-span-2">
+    <label class="block font-medium mb-2">Foto da diarista</label>
 
-        @error('nome')
-            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-        @enderror
-    </div>
+    <input
+        type="file"
+        name="foto"
+        accept="image/jpeg,image/png,image/webp"
+        class="w-full border rounded-lg p-3"
+    >
+
+    @error('foto')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+
+    @if (isset($diarista) && $diarista->foto)
+        <div class="mt-4">
+            <p class="text-sm text-gray-500 mb-2">Foto atual:</p>
+            <img
+                src="{{ asset('storage/' . $diarista->foto) }}"
+                alt="Foto de {{ $diarista->nome }}"
+                class="w-28 h-28 rounded-full object-cover"
+            >
+        </div>
+    @endif
+</div>
+
+  <div>
+    <label class="block font-medium mb-2">Nome completo</label>
+
+    <input
+        type="text"
+        name="nome"
+        id="nome"
+        value="{{ old('nome', $diarista->nome ?? '') }}"
+        oninput="mascaraNome(this)"
+        class="w-full border rounded-lg p-3"
+        placeholder="Digite o nome completo"
+        required
+    >
+
+    @error('nome')
+        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
 
     <div>
         <label class="block font-medium mb-2">E-mail</label>
@@ -102,6 +135,10 @@
 </div>
 
 <script>
+function mascaraNome(campo) {
+    campo.value = campo.value.replace(/[^\p{L}\s]/gu, '');
+}
+
     function mascaraTelefone(campo) {
         let numeros = campo.value.replace(/\D/g, '');
 

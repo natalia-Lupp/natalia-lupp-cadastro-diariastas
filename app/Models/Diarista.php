@@ -12,6 +12,7 @@ class Diarista extends Model
         'telefone',
         'cidade',
         'disponibilidade',
-        'descricao'
+        'descricao',
+        'foto'
     ];
 }
