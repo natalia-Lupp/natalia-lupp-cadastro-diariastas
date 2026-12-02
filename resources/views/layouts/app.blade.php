@@ -8,27 +8,54 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-pink-50 min-h-screen text-gray-800">
+
+<body class="bg-pink-50 min-h-screen flex flex-col text-gray-800">
 
     <header class="bg-white shadow-sm">
-        <div class="max-w-6xl mx-auto px-6 py-5">
-            <a href="{{ route('diaristas.index') }}"
-               class="text-2xl font-bold text-pink-600">
-                Conecta Diaristas
-            </a>
+        <div class="max-w-6xl mx-auto px-6 py-3">
 
-            <p class="text-sm text-gray-500">
-                Cadastro e gerenciamento de profissionais
-            </p>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('diaristas.index') }}">
+                    <img
+                        src="{{ asset('images/logo.png') }}"
+                        alt="Logo Conecta Diarista"
+                        style="width: 70px; height: 70px; max-width: 70px; object-fit: contain;"
+                    >
+                </a>
+
+                <div>
+                    <a href="{{ route('diaristas.index') }}"
+                       class="text-2xl font-bold text-pink-600">
+                        Conecta Diaristas
+                    </a>
+
+                    <p class="text-sm text-gray-500">
+                        Cadastro e gerenciamento de profissionais
+                    </p>
+                </div>
+            </div>
+
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-6 py-10">
+    <main class="max-w-6xl mx-auto px-6 py-10 w-full flex-1">
         @yield('content')
     </main>
 
-    <footer class="text-center text-sm text-gray-500 py-6">
-        Conecta Diaristas - Projeto acadêmico
+    <footer class="bg-white text-center py-6 border-t border-pink-100">
+
+        <p class="text-base font-semibold text-pink-600 mb-2">
+            Conecta Diaristas
+        </p>
+
+        <p class="text-sm text-gray-600 mb-3">
+            Uma plataforma para aproximar profissionais e clientes.
+        </p>
+
+        <p class="text-xs text-gray-400">
+            Projeto acadêmico · &copy; {{ date('Y') }} Conecta Diaristas
+        </p>
+
     </footer>
 
 </body>

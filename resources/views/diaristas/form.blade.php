@@ -1,129 +1,141 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
+    {{-- Foto da diarista --}}
     <div class="md:col-span-2">
-    <label class="block font-medium mb-2">Foto da diarista</label>
+        <label class="block font-medium mb-2">Foto da diarista</label>
 
-    <input
-        type="file"
-        name="foto"
-        accept="image/jpeg,image/png,image/webp"
-        class="w-full border rounded-lg p-3"
-    >
+        <input
+            type="file"
+            name="foto"
+            accept="image/jpeg,image/png,image/webp"
+            class="w-full border rounded-lg p-3"
+        >
 
-    @error('foto')
-        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-    @enderror
+        @error('foto')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
 
-    @if (isset($diarista) && $diarista->foto)
-        <div class="mt-4">
-            <p class="text-sm text-gray-500 mb-2">Foto atual:</p>
-            <img
-                src="{{ asset('storage/' . $diarista->foto) }}"
-                alt="Foto de {{ $diarista->nome }}"
-                class="w-28 h-28 rounded-full object-cover"
-            >
-        </div>
-    @endif
-</div>
+        @if (isset($diarista) && $diarista->foto)
+            <div class="mt-4">
+                <p class="text-sm text-gray-500 mb-2">Foto atual:</p>
+                <img
+                    src="{{ asset('storage/' . $diarista->foto) }}"
+                    alt="Foto de {{ $diarista->nome }}"
+                    class="w-28 h-28 rounded-full object-cover"
+                >
+            </div>
+        @endif
+    </div>
 
-  <div>
-    <label class="block font-medium mb-2">Nome completo</label>
+    {{-- Nome --}}
+    <div>
+        <label class="block font-medium mb-2">Nome completo</label>
 
-    <input
-        type="text"
-        name="nome"
-        id="nome"
-        value="{{ old('nome', $diarista->nome ?? '') }}"
-        oninput="mascaraNome(this)"
-        class="w-full border rounded-lg p-3"
-        placeholder="Digite o nome completo"
-        required
-    >
+        <input
+            type="text"
+            name="nome"
+            id="nome"
+            value="{{ old('nome', $diarista->nome ?? '') }}"
+            oninput="mascaraNome(this)"
+            class="w-full border rounded-lg p-3"
+            placeholder="Digite o nome completo"
+            required
+        >
 
-    @error('nome')
-        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-    @enderror
-</div>
+        @error('nome')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
 
+    {{-- E-mail --}}
     <div>
         <label class="block font-medium mb-2">E-mail</label>
-        <input type="email" name="email"
-               value="{{ old('email', $diarista->email ?? '') }}"
-               class="w-full border rounded-lg p-3"
-               required>
+
+        <input
+            type="email"
+            name="email"
+            value="{{ old('email', $diarista->email ?? '') }}"
+            class="w-full border rounded-lg p-3"
+            required
+        >
 
         @error('email')
             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
         @enderror
     </div>
 
-   <div>
-    <label class="block font-medium mb-2">Telefone</label>
-
-    <input
-        type="text"
-        name="telefone"
-        id="telefone"
-        value="{{ old('telefone', $diarista->telefone ?? '') }}"
-        maxlength="15"
-        placeholder="(42) 99999-9999"
-        class="w-full border rounded-lg p-3"
-        oninput="mascaraTelefone(this)"
-        required
-    >
-
-    @error('telefone')
-        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-    @enderror
-</div>
-
+    {{-- Telefone --}}
     <div>
-    <label for="estado" class="block font-medium mb-2">
-        Estado
-    </label>
+        <label class="block font-medium mb-2">Telefone</label>
 
-    <select
-        name="estado"
-        id="estado"
-        class="w-full border rounded-lg p-3"
-        required
-    >
-        <option value="">Carregando estados...</option>
-    </select>
+        <input
+            type="text"
+            name="telefone"
+            id="telefone"
+            value="{{ old('telefone', $diarista->telefone ?? '') }}"
+            maxlength="15"
+            placeholder="(42) 99999-9999"
+            class="w-full border rounded-lg p-3"
+            oninput="mascaraTelefone(this)"
+            required
+        >
 
-    @error('estado')
-        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-    @enderror
-</div>
+        @error('telefone')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
 
-<div>
-    <label for="cidade" class="block font-medium mb-2">
-        Cidade
-    </label>
+    {{-- Estado --}}
+    <div>
+        <label for="estado" class="block font-medium mb-2">
+            Estado
+        </label>
 
-    <select
-        name="cidade"
-        id="cidade"
-        class="w-full border rounded-lg p-3"
-        required
-        disabled
-    >
-        <option value="">Selecione primeiro um estado</option>
-    </select>
+        <select
+            name="estado"
+            id="estado"
+            class="w-full border rounded-lg p-3"
+            required
+        >
+            <option value="">Carregando estados...</option>
+        </select>
 
-    @error('cidade')
-        <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
-    @enderror
-</div>
+        @error('estado')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
 
+    {{-- Cidade --}}
+    <div>
+        <label for="cidade" class="block font-medium mb-2">
+            Cidade
+        </label>
+
+        <select
+            name="cidade"
+            id="cidade"
+            class="w-full border rounded-lg p-3"
+            required
+            disabled
+        >
+            <option value="">Selecione primeiro um estado</option>
+        </select>
+
+        @error('cidade')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    {{-- Disponibilidade --}}
     <div>
         <label class="block font-medium mb-2">Disponibilidade</label>
 
-        <select name="disponibilidade"
-                class="w-full border rounded-lg p-3"
-                required>
-
+        <select
+            name="disponibilidade"
+            class="w-full border rounded-lg p-3"
+            required
+        >
             <option value="">Selecione</option>
 
             <option value="Manhã"
@@ -140,7 +152,6 @@
                 {{ old('disponibilidade', $diarista->disponibilidade ?? '') == 'Integral' ? 'selected' : '' }}>
                 Integral
             </option>
-
         </select>
 
         @error('disponibilidade')
@@ -148,11 +159,15 @@
         @enderror
     </div>
 
+    {{-- Descrição --}}
     <div class="md:col-span-2">
         <label class="block font-medium mb-2">Descrição (opcional)</label>
 
-        <textarea name="descricao" rows="4"
-                  class="w-full border rounded-lg p-3">{{ old('descricao', $diarista->descricao ?? '') }}</textarea>
+        <textarea
+            name="descricao"
+            rows="4"
+            class="w-full border rounded-lg p-3"
+        >{{ old('descricao', $diarista->descricao ?? '') }}</textarea>
 
         @error('descricao')
             <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
@@ -162,10 +177,12 @@
 </div>
 
 <script>
-function mascaraNome(campo) {
-    campo.value = campo.value.replace(/[^\p{L}\s]/gu, '');
-}
+    // Máscara para o nome
+    function mascaraNome(campo) {
+        campo.value = campo.value.replace(/[^\p{L}\s]/gu, '');
+    }
 
+    // Máscara para telefone
     function mascaraTelefone(campo) {
         let numeros = campo.value.replace(/\D/g, '');
 
@@ -194,19 +211,26 @@ function mascaraNome(campo) {
         }
     }
 
+    // Integração com a API do IBGE
     document.addEventListener('DOMContentLoaded', function () {
+
         const estadoSelect = document.getElementById('estado');
         const cidadeSelect = document.getElementById('cidade');
 
+        // Recupera valores anteriores ou dados da diarista
         const estadoAtual = @json(old('estado', $diarista->estado ?? ''));
         const cidadeAtual = @json(old('cidade', $diarista->cidade ?? ''));
 
-        // Carrega os estados brasileiros
+        // Busca os estados brasileiros
         async function carregarEstados() {
             try {
                 const resposta = await fetch(
                     'https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome'
                 );
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível carregar os estados.');
+                }
 
                 const estados = await resposta.json();
 
@@ -221,6 +245,7 @@ function mascaraNome(campo) {
                     estadoSelect.appendChild(opcao);
                 });
 
+                // Recupera o estado selecionado anteriormente
                 if (estadoAtual) {
                     estadoSelect.value = estadoAtual;
                     await carregarCidades(estadoAtual);
@@ -232,7 +257,7 @@ function mascaraNome(campo) {
             }
         }
 
-        // Carrega os municípios do estado selecionado
+        // Busca as cidades conforme o estado selecionado
         async function carregarCidades(uf) {
             cidadeSelect.disabled = true;
             cidadeSelect.innerHTML = '<option value="">Carregando cidades...</option>';
@@ -241,6 +266,10 @@ function mascaraNome(campo) {
                 const resposta = await fetch(
                     `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`
                 );
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível carregar as cidades.');
+                }
 
                 const cidades = await resposta.json();
 
@@ -255,6 +284,7 @@ function mascaraNome(campo) {
                     cidadeSelect.appendChild(opcao);
                 });
 
+                // Recupera a cidade selecionada anteriormente
                 if (cidadeAtual) {
                     cidadeSelect.value = cidadeAtual;
                 }
@@ -267,10 +297,11 @@ function mascaraNome(campo) {
             }
         }
 
-        // Quando o usuário seleciona outro estado
+        // Atualiza as cidades quando o estado mudar
         estadoSelect.addEventListener('change', function () {
             const uf = this.value;
 
+            cidadeSelect.value = '';
             cidadeSelect.innerHTML = '<option value="">Selecione uma cidade</option>';
             cidadeSelect.disabled = !uf;
 
@@ -279,6 +310,7 @@ function mascaraNome(campo) {
             }
         });
 
+        // Inicializa o carregamento
         carregarEstados();
     });
 </script>

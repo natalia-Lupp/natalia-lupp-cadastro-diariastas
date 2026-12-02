@@ -42,34 +42,39 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
 
-        <div>
+        <div class="mb-6">
             <p class="text-sm text-gray-500">Nome completo</p>
             <p class="font-semibold">{{ $diarista->nome }}</p>
         </div>
 
-        <div>
+        <div class="mb-6">
             <p class="text-sm text-gray-500">E-mail</p>
             <p class="font-semibold">{{ $diarista->email }}</p>
         </div>
 
-        <div>
+        <div class="mb-6">
             <p class="text-sm text-gray-500">Telefone</p>
             <p class="font-semibold">{{ $diarista->telefone }}</p>
         </div>
 
-        <div>
-            <p class="text-sm text-gray-500">Cidade</p>
-            <p class="font-semibold">{{ $diarista->cidade }}</p>
-        </div>
-
-        <div>
+         <div class="mb-6">
             <p class="text-sm text-gray-500">Disponibilidade</p>
             <p class="font-semibold">{{ $diarista->disponibilidade }}</p>
         </div>
 
-        <div class="md:col-span-2">
+        <div class="mb-6">
+    <p class="text-gray-500">Estado</p>
+    <p class="font-medium">{{ $diarista->estado }}</p>
+</div>
+
+        <div class="mb-6">
+            <p class="text-sm text-gray-500">Cidade</p>
+            <p class="font-semibold">{{ $diarista->cidade }}</p>
+        </div>
+
+               <div class="md:col-span-2">
             <p class="text-sm text-gray-500">Descrição</p>
             <p class="font-semibold">
                 {{ $diarista->descricao ?: 'Nenhuma descrição informada.' }}

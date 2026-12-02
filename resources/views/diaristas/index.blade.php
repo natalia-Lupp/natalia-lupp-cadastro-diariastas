@@ -8,7 +8,7 @@
 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
 
     <div>
-        <h1 class="text-3xl font-bold text-gray-800">
+        <h1 class="text-3xl font-bold text-gray-800 ">
             Diaristas cadastradas
         </h1>
 
@@ -54,13 +54,14 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left">
 
-                <thead class="bg-pink-100 text-pink-800">
+                <thead class="bg-pink-100 text-pink-800 text-center">
                     <tr>
                         <th class="p-4">Nome</th>
                         <th class="p-4">Telefone</th>
+                        <th class="p-4">Estado</th>
                         <th class="p-4">Cidade</th>
                         <th class="p-4">Disponibilidade</th>
-                        <th class="p-4">Ações</th>
+                        <th class="p-4"></th>
                     </tr>
                 </thead>
 
@@ -69,23 +70,27 @@
                     @foreach ($diaristas as $diarista)
                         <tr class="border-t hover:bg-pink-50">
 
-                            <td class="p-4 font-medium">
+                            <td class="p-4 font-medium text-center">
                                 {{ $diarista->nome }}
                             </td>
 
-                            <td class="p-4">
+                            <td class="p-4 text-center">
                                 {{ $diarista->telefone }}
                             </td>
 
-                            <td class="p-4">
+                             <td class="p-4 text-center">
+                                {{ $diarista->estado }}
+                            </td>
+
+                            <td class="p-4 text-center">
                                 {{ $diarista->cidade }}
                             </td>
 
-                            <td class="p-4">
+                            <td class="p-4 text-center">
                                 {{ $diarista->disponibilidade }}
                             </td>
 
-                            <td class="p-4">
+                            <td class="p-4 text-center">
                                 <div class="flex gap-3">
 
                                     <a href="{{ route('diaristas.show', $diarista) }}"
