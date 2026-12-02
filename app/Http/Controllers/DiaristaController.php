@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Diarista;
-use Illuminate\Http\Request;
+use App\Http\Requests\DiaristaRequest;
 
 class DiaristaController extends Controller
 {
@@ -22,23 +22,16 @@ class DiaristaController extends Controller
     }
 
     // Salva uma nova diarista
-    public function store(Request $request)
-    {
-        $dados = $request->validate([
-            'nome' => 'required|string|max:255',
-            'email' => 'required|email|unique:diaristas,email',
-            'telefone' => 'required|string|max:20',
-            'cidade' => 'required|string|max:100',
-            'disponibilidade' => 'required|string|max:100',
-            'descricao' => 'nullable|string',
-        ]);
+  public function store(DiaristaRequest $request)
+{
+    $dados = $request->validated();
 
-        Diarista::create($dados);
+    Diarista::create($dados);
 
-        return redirect()
-            ->route('diaristas.index')
-            ->with('success', 'Diarista cadastrada com sucesso!');
-    }
+    return redirect()
+        ->route('diaristas.index')
+        ->with('success', 'Diarista cadastrada com sucesso!');
+}
 
     // Exibe o formulário de edição
     public function edit(Diarista $diarista)
@@ -47,23 +40,16 @@ class DiaristaController extends Controller
     }
 
     // Atualiza os dados de uma diarista
-    public function update(Request $request, Diarista $diarista)
-    {
-        $dados = $request->validate([
-            'nome' => 'required|string|max:255',
-            'email' => 'required|email|unique:diaristas,email,' . $diarista->id,
-            'telefone' => 'required|string|max:20',
-            'cidade' => 'required|string|max:100',
-            'disponibilidade' => 'required|string|max:100',
-            'descricao' => 'nullable|string',
-        ]);
+   public function update(DiaristaRequest $request, Diarista $diarista)
+{
+    $dados = $request->validated();
 
-        $diarista->update($dados);
+    $diarista->update($dados);
 
-        return redirect()
-            ->route('diaristas.index')
-            ->with('success', 'Diarista atualizada com sucesso!');
-    }
+    return redirect()
+        ->route('diaristas.index')
+        ->with('success', 'Diarista atualizada com sucesso!');
+}
 
     // Exclui uma diarista
     public function destroy(Diarista $diarista)
