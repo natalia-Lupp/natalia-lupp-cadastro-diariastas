@@ -35,4 +35,17 @@ class DiaristaRequest extends FormRequest
         'descricao' => 'nullable|string',
     ];
 }
+
+public function messages(): array
+{
+    return [
+        'nome.required' => 'O nome é obrigatório.',
+        'email.required' => 'O e-mail é obrigatório.',
+        'email.email' => 'Informe um e-mail válido.',
+        'email.unique' => 'Este e-mail já está cadastrado.',
+        'telefone.required' => 'O telefone é obrigatório.',
+        'cidade.required' => 'A cidade é obrigatória.',
+        'disponibilidade.required' => 'A disponibilidade é obrigatória.',
+    ];
+}
 }
