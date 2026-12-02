@@ -12,7 +12,7 @@
 <body class="bg-pink-50 min-h-screen flex flex-col text-gray-800">
 
     <header class="bg-white shadow-sm">
-        <div class="max-w-6xl mx-auto px-6 py-3">
+        <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
 
             <div class="flex items-center gap-3">
                 <a href="{{ route('diaristas.index') }}">
@@ -34,6 +34,17 @@
                     </p>
                 </div>
             </div>
+          <form action="{{ route('fake.logout') }}" method="POST" class="ml-auto">
+    @csrf
+
+    <button
+        type="submit"
+        class="bg-pink-100 hover:bg-pink-200 text-pink-700
+               px-4 py-2 rounded-lg text-sm font-medium transition"
+    >
+        Fake Logout
+    </button>
+</form>
 
         </div>
     </header>
