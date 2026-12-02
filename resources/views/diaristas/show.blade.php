@@ -5,6 +5,8 @@
 @section('content')
 
 <div class="mb-8">
+
+    
     <a href="{{ route('diaristas.index') }}"
        class="text-pink-600 hover:underline">
         ← Voltar para listagem
@@ -14,15 +16,25 @@
 <div class="bg-white rounded-xl shadow-sm p-8">
 
     <div class="flex justify-between items-start mb-8">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-800">
-                {{ $diarista->nome }}
-            </h1>
+        <div class="flex items-center gap-4">
+    @if ($diarista->foto)
+        <img
+            src="{{ asset('storage/' . $diarista->foto) }}"
+            alt="Foto de {{ $diarista->nome }}"
+            class="w-20 h-20 rounded-full object-cover"
+        >
+    @endif
 
-            <p class="text-gray-500 mt-2">
-                Informações da profissional cadastrada
-            </p>
-        </div>
+    <div>
+        <h1 class="text-2xl font-bold text-gray-800">
+            {{ $diarista->nome }}
+        </h1>
+
+        <p class="text-gray-500 mt-2">
+            Informações da profissional cadastrada
+        </p>
+    </div>
+</div>
 
         <a href="{{ route('diaristas.edit', $diarista) }}"
            class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg font-semibold">

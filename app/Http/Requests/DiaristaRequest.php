@@ -41,6 +41,7 @@ class DiaristaRequest extends FormRequest
         'cidade' => 'required|string|max:100',
         'disponibilidade' => 'required|string|max:100',
         'descricao' => 'nullable|string',
+        'foto' => 'nullable|image|mimes:jpeg,png,webp|max:2048',
     ];
 }
 
@@ -56,6 +57,9 @@ public function messages(): array
         'telefone.regex' => 'Informe um telefone fixo ou celular válido. Exemplo: (42) 99999-9999.',
         'cidade.required' => 'A cidade é obrigatória.',
         'disponibilidade.required' => 'A disponibilidade é obrigatória.',
+        'foto.image' => 'O arquivo enviado deve ser uma imagem.',
+'foto.mimes' => 'A foto deve estar no formato JPG, PNG ou WEBP.',
+'foto.max' => 'A foto não pode ultrapassar 2 MB.',
         
     ];
 }
